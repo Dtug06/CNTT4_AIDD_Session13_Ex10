@@ -426,3 +426,8 @@ body {
     align-items: stretch;
   }
 }
+
+.filter-bar { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.people-filter { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; }
+.people-filter input { width: 8rem; padding: 10px; border: 1px solid #aaa; border-radius: 8px; font: inherit; }
+.people-filter input[aria-invalid=true] { border-color: #b3121b; }

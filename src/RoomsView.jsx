@@ -9,7 +9,7 @@ export default function RoomsView({onBookRoom}) {
 
   const [people, setPeople] = useState('');
   const count = Number(people);
-  const invalid = !Number.isInteger(count) || count < 0;
+  const invalid = !/^\d*$/.test(people.trim()) || !Number.isSafeInteger(count) || count < 0;
   const visibleRooms = rooms.filter(room => invalid || room.capacity >= count);
 
   useEffect(() => {
@@ -42,7 +42,7 @@ export default function RoomsView({onBookRoom}) {
       <h1 className="page-title">Phòng họp</h1>
 
       <div className="filter-bar">
-        <label>Số người <input type="text" inputMode="numeric" value={people}
+        <label className="people-filter">Số người <input type="text" inputMode="numeric" aria-invalid={invalid} placeholder="Tất cả" value={people}
           onChange={event => setPeople(event.target.value)} /></label>
         <DateField
           value={date}
@@ -53,7 +53,7 @@ export default function RoomsView({onBookRoom}) {
         />
       </div>
 
-      {invalid && <p role="alert">Vui lòng nhập số nguyên không âm.</p>}
+      {invalid && <p role="alert">Chỉ nhập chữ số từ 0 đến 9 và số người trong giới hạn an toàn.</p>}
       {!loading && !error && !visibleRooms.length && <p>Không có phòng đủ chỗ.</p>}
       {error && <p className="feedback error">{error}</p>}
 
@@ -95,4 +95,5 @@ export default function RoomsView({onBookRoom}) {
     </section>
   );
 }
+
 
