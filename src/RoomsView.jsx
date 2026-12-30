@@ -7,6 +7,11 @@ export default function RoomsView({onBookRoom}) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
+  const [people, setPeople] = useState('');
+  const count = Number(people);
+  const invalid = !Number.isInteger(count) || count < 0;
+  const visibleRooms = rooms.filter(room => invalid || room.capacity >= count);
+
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
@@ -37,6 +42,8 @@ export default function RoomsView({onBookRoom}) {
       <h1 className="page-title">Phòng họp</h1>
 
       <div className="filter-bar">
+        <label>Số người <input type="text" inputMode="numeric" value={people}
+          onChange={event => setPeople(event.target.value)} /></label>
         <DateField
           value={date}
           onChange={setDate}
@@ -46,13 +53,15 @@ export default function RoomsView({onBookRoom}) {
         />
       </div>
 
+      {invalid && <p role="alert">Vui lòng nhập số nguyên không âm.</p>}
+      {!loading && !error && !visibleRooms.length && <p>Không có phòng đủ chỗ.</p>}
       {error && <p className="feedback error">{error}</p>}
 
       {loading ? (
         <p className="muted-text">Đang tải danh sách phòng...</p>
       ) : (
         <div className="card-grid">
-          {rooms.map((room) => {
+          {visibleRooms.map((room) => {
             const slots = room.bookedSlots || [];
             return (
               <article key={room.id} className="card">
@@ -86,3 +95,4 @@ export default function RoomsView({onBookRoom}) {
     </section>
   );
 }
+
