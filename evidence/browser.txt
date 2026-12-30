@@ -1,0 +1,13 @@
+"" [ 'Phòng Sen', 'Phòng Trúc', 'Phòng Mai' ] 0
+"8" [ 'Phòng Trúc', 'Phòng Mai' ] 0
+"10" [ 'Phòng Trúc', 'Phòng Mai' ] 0
+"20" [ 'Phòng Mai' ] 0
+"21" [] 0
+"-1" [ 'Phòng Sen', 'Phòng Trúc', 'Phòng Mai' ] 1
+"abc" [ 'Phòng Sen', 'Phòng Trúc', 'Phòng Mai' ] 1
+"0x8" [ 'Phòng Sen', 'Phòng Trúc', 'Phòng Mai' ] 1
+"1e1" [ 'Phòng Sen', 'Phòng Trúc', 'Phòng Mai' ] 1
+"0b1000" [ 'Phòng Sen', 'Phòng Trúc', 'Phòng Mai' ] 1
+"8.5" [ 'Phòng Sen', 'Phòng Trúc', 'Phòng Mai' ] 1
+"8" [ 'Phòng Trúc', 'Phòng Mai' ] 0
+2
